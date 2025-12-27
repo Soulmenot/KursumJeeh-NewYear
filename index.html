@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 🤍✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins', sans-serif;}
+body{background:linear-gradient(120deg,#2b1055,#4b1c71,#6a2c91);color:#fff;overflow-x:hidden;position:relative;}
+.fade{animation:fadeIn 2s ease forwards;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+#lock{position:fixed;inset:0;background:linear-gradient(120deg,#2b1055,#4b1c71,#6a2c91);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;text-align:center;}
+#lock input{padding:12px 20px;border:none;border-radius:20px;outline:none;margin-top:15px;font-size:1rem;}
+#lock button{margin-top:15px;padding:10px 25px;border:none;border-radius:20px;background:#fff;color:#4b1c71;font-weight:bold;cursor:pointer;}
+.star{position:fixed;top:-10px;font-size:14px;animation:fall 7s linear infinite;opacity:0.8;}
+@keyframes fall{from{transform:translateY(0);}to{transform:translateY(120vh);}}
+header, section{padding:75px 20px;text-align:center;}
+header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;}
+h1,h2{font-family:'Playfair Display', serif;}
+header h1{font-size:2.6rem;}
+header p{margin-top:18px;opacity:0.95;}
+.card{background:rgba(255,255,255,0.12);padding:25px;border-radius:28px;max-width:700px;margin:18px auto;line-height:1.8;font-style:italic;}
+.nicknames span{display:block;font-size:1.4rem;margin:14px 0;}
+footer{padding:35px;opacity:0.75;font-size:0.9rem;}
+#countdown{font-size:1.6rem;margin-top:15px;opacity:0.95;}
+#eleven11{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:3rem;opacity:0.6;animation:twinkle 1.5s infinite alternate;}
+@keyframes twinkle{0%{opacity:0.4;}50%{opacity:1;}100%{opacity:0.4;}}
+audio{display:none;}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD LOCK -->
+<div id="lock">
+  <h2>Only for You Mera Shona 🤍</h2>
+  <p style="opacity:0.9;">Enter the password BabyJeeh💜</p>
+  <input type="password" id="pass" placeholder="password">
+  <button onclick="unlock()">Enter</button>
+</div>
+
+<!-- 11:11 Animation -->
+<div id="eleven11">11:11 ✨💜</div>
+
+<!-- HERO -->
+<header class="fade">
+  <h1>Happy New Year 🤍✨</h1>
+  <p>
+    <b>KURSUM jeeh 🌸</b><br>
+    Aap ke naam, dil se<br>
+    Hamara doosra New Year saath 🕊️<br>
+    Since November 2024 🌙
+  </p>
+  <div id="countdown"></div>
+</header>
+
+<section class="fade">
+  <h2>Our Journey 💜</h2>
+  <div class="card">
+    November 2024 — jab Allah ne<br>
+    do dilon ko khamoshi se qareeb kar diya 🤍<br><br>
+    Pehla New Year saath 🌸 aur aaj… doosra,<br>
+    phir bhi wahi mohabbat 🕊️
+  </div>
+</section>
+
+<section class="fade">
+  <h2>What I Call You 🤍</h2>
+  <div class="nicknames">
+    <span>✨ Mera Bashaw</span>
+    <span>🌸 Kursum jeeh</span>
+    <span>🤍 Mera Shona</span>
+    <span>🕊️ Mano jeeh</span>
+  </div>
+</section>
+
+<section class="fade">
+  <h2>Something I’d Say Only To You 💭</h2>
+  <div class="card">
+    Mera <b>Bashaw 🌸</b>… aap ka naam mere liye sukoon ki sab se khoobsurat misaal hai 🤍<br><br>
+    <b>Mera Shona 🤍</b>… aap meri har dua ka sab se pyara jawaab hain 🕊️
+  </div>
+</section>
+
+<section class="fade">
+  <h2>Dua 🤍✨</h2>
+  <div class="card">
+    Ya Allah,<br>
+    meri <b>Kursum jeeh</b>, meri <b>Mano jeeh</b> ko<br>
+    apni hifazat aur rehmat mein rakhna 🤍<br><br>
+    Aur jo rishta Tu ne jora hai,<br>
+    usay apni raza ke saath hamesha mazboot rakhna ✨<br><br>
+    Ameen 🕊️
+  </div>
+</section>
+
+<footer>
+  Made with 🤍✨<br>— from your Bishuuu 🌙
+</footer>
+
+<script>
+// PASSWORD
+function unlock(){
+  const p=document.getElementById("pass").value;
+  if(p==="kursumjeeh"){document.getElementById("lock").style.display="none";}
+  else{alert("You Got It naw Zawwwn 💜");}
+}
+
+// FALLING STARS
+setInterval(()=>{
+  const star=document.createElement("div");
+  star.className="star";
+  star.innerHTML="✨";
+  star.style.left=Math.random()*100+"vw";
+  document.body.appendChild(star);
+  setTimeout(()=>star.remove(),7000);
+},600);
+
+// COUNTDOWN
+const countdown=document.getElementById("countdown");
+const nextYear=new Date(new Date().getFullYear()+1,0,1,0,0,0).getTime();
+setInterval(()=>{
+  const now=new Date().getTime();
+  let diff=nextYear-now;
+  let d=Math.floor(diff/(1000*60*60*24));
+  let h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  let m=Math.floor((diff%(1000*60*60))/(1000*60));
+  let s=Math.floor((diff%(1000*60))/1000);
+  countdown.innerHTML=`Countdown: ${d}d ${h}h ${m}m ${s}s`;
+},1000);
+</script>
+
+<!-- NASHEED -->
+<audio autoplay loop>
+  <source src="https://archive.org/download/islamic-nasheeds-1/Ya_Salli_Alayka.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
